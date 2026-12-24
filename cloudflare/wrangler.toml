@@ -1,0 +1,20 @@
+name = "vanish-chat-server"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+# Durable Object: one Lobby holds room metadata (never messages).
+# SQLite-backed class so it works on the Workers Free plan (no card).
+[[durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Lobby"]
+
+[vars]
+# After deploying the web app on Vercel, set this to your Vercel domain,
+# e.g. ALLOWED_ORIGINS = "https://vanish-chat.vercel.app"
+# Empty = allow any origin (fine for first deploy/testing).
+ALLOWED_ORIGINS = ""
