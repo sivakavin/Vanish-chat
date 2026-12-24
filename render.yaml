@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: vanish-chat-server
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      # Set this to your Vercel domain after deploying the web app,
+      # e.g. https://vanish-chat.vercel.app
+      - key: ALLOWED_ORIGINS
+        sync: false

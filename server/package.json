@@ -1,0 +1,1 @@
+{"dependencies":{"ws":"^8.18.0"},"description":"Ephemeral 1-to-1 WebSocket chat server. No database, no message storage.","engines":{"node":">=20"},"main":"index.js","name":"vanish-chat-server","private":true,"scripts":{"dev":"node --watch index.js","start":"node index.js","test":"node test.mjs"},"type":"module","version":"0.1.0"}
